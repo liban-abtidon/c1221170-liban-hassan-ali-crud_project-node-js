@@ -6,10 +6,22 @@ const createProduct = async (req, res) => {
     const { name, description, price, quantity } = req.body;
 
     // Validation
-    if (!name || !price || quantity === undefined) {
+    // if (!name) {
+    //   return res.status(400).json({
+    //     success: false,
+    //     message: 'Name are required'
+    //   });
+    // }
+    if (!price) {
       return res.status(400).json({
         success: false,
-        message: 'Name, price, and quantity are required'
+        message: 'price are required'
+      });
+    }
+    if (quantity === undefined) {
+      return res.status(400).json({
+        success: false,
+        message: ' quantity are required'
       });
     }
 
